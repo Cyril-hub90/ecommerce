@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(to right, #C0C8AB, #8FAB95);">
+        <div class="container-fluid d-flex align-items-center">
+
+            <a class="navbar-brand d-flex align-items-center p-0" href="{{ url_for('admin.dashboard') }}">
+                <img src="{{ url_for('static', filename='images/layout/logo_header.png') }}"
+                    alt="PY'Store Logo"
+                    class="logo-header me-2"
+                    style="max-height:35px; max-width:80px; object-fit:contain;">
+                <div class="d-flex flex-column">
+                    <span class="brand-text" 
+                        style="font-weight:900; font-size:1.3rem; color:#fff; text-shadow:1px 1px 2px rgba(0,0,0,0.3); line-height:1;">
+                        PY'Store
+                    </span>
+                    <small style="font-size:0.65rem; color:#EDEDED; font-weight:600; 
+                                text-shadow:0.8px 0.8px 1.2px rgba(0,0,0,0.35); letter-spacing:0.5px;">
+                        Admin Panel
+                    </small>
+                </div>
+            </a>
+
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="topNavbar">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white" href="#" id="profileDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle"></i> Profile
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow">
+                            <li>
+                                <a class="dropdown-item" href="{{ url_for('admin.view_profile') }}">
+                                    <i class="bi bi-person"></i> My Account
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item text-danger" href="{{ url_for('auth.logout') }}">
+                                    <i class="bi bi-box-arrow-right"></i> Logout
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="wrapper d-flex">
+
+        <nav id="sidebar" class="text-dark">
+            <ul class="list-unstyled components mt-4">
+                <li class="{% if active=='dashboard' %}active{% endif %}">
+                    <a href="{{ url_for('admin.dashboard') }}">
+                        <i class="bi bi-bar-chart-line-fill me-2" style="font-size:1.2rem;"></i> Dashboard
+                    </a>
+                </li>
+                <li class="{% if active=='products' %}active{% endif %}">
+                    <a href="{{ url_for('admin.products') }}">
+                        <i class="bi bi-box-seam me-2" style="font-size:1.2rem;"></i> Products
+                    </a>
+                </li>
+                <li class="{% if active=='categories' %}active{% endif %}">
+                    <a href="{{ url_for('admin.categories') }}">
+                        <i class="bi bi-tags me-2" style="font-size:1.2rem;"></i> Categories
+                    </a>
+                </li>
+                <li class="{% if active=='orders' %}active{% endif %}">
+                    <a href="{{ url_for('admin.orders') }}">
+                        <i class="bi bi-card-checklist me-2" style="font-size:1.2rem;"></i> Orders
+                    </a>
+                </li>
+                <li class="{% if active=='users' %}active{% endif %}">
+                    <a href="{{ url_for('admin.users') }}">
+                        <i class="bi bi-people me-2" style="font-size:1.2rem;"></i> Users
+                    </a>
+                </li>
+                <li class="{% if active=='reports' %}active{% endif %}">
+                    <a href="{{ url_for('admin.reports') }}">
+                        <i class="bi bi-file-earmark-text me-2" style="font-size:1.2rem;"></i> Reports
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div id="content" class="flex-grow-1">
+            <div class="container-fluid py-4">
+                {% block content %}{% endblock %}
+            </div>
+        </div>
+
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

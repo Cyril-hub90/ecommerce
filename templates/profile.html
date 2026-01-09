@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PY'Store - Profile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/customer.css') }}">
+</head>
+<body>
+
+{% include 'header.html' %}
+
+<div class="profile-page">
+
+    <div class="profile-flash">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, msg in messages %}
+                {% if category.startswith('profile-') %}
+                    {% set clean = category.replace('profile-', '') %}
+                    <div class="alert alert-{{ clean }} alert-dismissible fade show">
+                        {{ msg }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {% endwith %}
+    </div>
+
+    <div class="profile-header-row">
+        <h2 class="profile-header">User Profile</h2>
+
+        <div class="edit-toggle">
+            <span>Edit</span>
+            <label>
+                <input type="checkbox" id="editToggle"
+                       {% if edit_mode %}checked{% endif %}>
+                <div class="toggle-slider"></div>
+            </label>
+        </div>
+    </div>
+
+    <img src="{{ url_for('static', filename='images/layout/profile_default.png') }}"
+         class="profile-img" alt="Profile Image">
+
+    <form method="POST" onsubmit="return validateProfile();">
+
+        <div class="form-row">
+            <label>Name</label>
+            <input type="text" name="name" id="name"
+                   value="{{ user.name }}"
+                   {% if not edit_mode %}readonly{% endif %} required>
+        </div>
+        <div id="nameError" class="text-danger" style="display:none;">
+            Name must be 2–100 letters only.
+        </div>
+
+        <div class="form-row">
+            <label>Email</label>
+            <input type="email" name="email" id="email"
+                   value="{{ user.email }}"
+                   {% if not edit_mode %}readonly{% endif %} required>
+        </div>
+        <div id="emailError" class="text-danger" style="display:none;">
+            Enter a valid email address.
+        </div>
+
+        <div id="passwordSectionWrapper" style="display: {{ 'block' if edit_mode else 'none' }}">
+            <div class="form-row">
+                <label>Change Password</label>
+                <label class="edit-toggle">
+                    <input type="checkbox" id="changePasswordToggle" onchange="togglePasswordFields()">
+                    <div class="toggle-slider"></div>
+                </label>
+            </div>
+
+            <div id="passwordSection" style="display:none;">
+                <div class="form-row">
+                    <label>New Password</label>
+                    <input type="password" id="password" name="password">
+                </div>
+                <div id="passwordError" class="text-danger" style="display:none;">
+                    Password must be at least 6 characters.
+                </div>
+
+                <div class="form-row">
+                    <label>Confirm Password</label>
+                    <input type="password" id="confirmPassword">
+                </div>
+                <div id="confirmError" class="text-danger" style="display:none;">
+                    Passwords do not match.
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-actions" style="display: {{ 'flex' if edit_mode else 'none' }}">
+            <button type="submit" class="btn-save">
+                Save Changes
+            </button>
+        </div>
+
+    </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+let passwordEnabled = false;
+
+function togglePasswordFields() {
+    passwordEnabled = !passwordEnabled;
+    document.getElementById('passwordSection').style.display =
+        passwordEnabled ? 'block' : 'none';
+}
+
+function validateProfile() {
+    let valid = true;
+
+    ['nameError','emailError','passwordError','confirmError'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+    });
+
+    const name = document.getElementById('name');
+    const email = document.getElementById('email');
+
+    if (!/^[A-Za-z\s]{2,100}$/.test(name.value.trim())) {
+        document.getElementById('nameError').style.display = 'block';
+        valid = false;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+        document.getElementById('emailError').style.display = 'block';
+        valid = false;
+    }
+
+    if (passwordEnabled) {
+        const pw = document.getElementById('password').value;
+        const cpw = document.getElementById('confirmPassword').value;
+
+        if (pw.length < 6) {
+            document.getElementById('passwordError').style.display = 'block';
+            valid = false;
+        }
+
+        if (pw !== cpw) {
+            document.getElementById('confirmError').style.display = 'block';
+            valid = false;
+        }
+    }
+
+    return valid;
+}
+
+document.getElementById('editToggle').addEventListener('change', function() {
+    const editable = this.checked;
+    const inputs = document.querySelectorAll('.profile-page input[name="name"], .profile-page input[name="email"]');
+
+    inputs.forEach(input => {
+        input.readOnly = !editable;
+        if (editable) {
+            input.classList.remove('readonly');
+        } else {
+            input.classList.add('readonly');
+        }
+    });
+
+    const passwordWrapper = document.getElementById('passwordSectionWrapper');
+    if (passwordWrapper) passwordWrapper.style.display = editable ? 'block' : 'none';
+
+    const saveBtn = document.querySelector('.profile-actions');
+    if (saveBtn) saveBtn.style.display = editable ? 'flex' : 'none';
+});
+</script>
+
+</body>
+</html>

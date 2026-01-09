@@ -1,0 +1,14 @@
+flask
+command: pip install Flask
+
+Flask-MySQLdb
+command: pip install flask-mysqldb
+
+SQLAlchemy
+command: pip install flask_sqlalchemy
+
+PyMySQL
+command: pip install pymysql
+
+ReportLab
+command: pip install reportlab

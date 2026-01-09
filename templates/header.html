@@ -1,0 +1,47 @@
+<nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container d-flex align-items-center">
+
+    <a class="navbar-brand d-flex align-items-center p-0" href="{{ url_for('customer.dashboard') }}">
+      <img src="{{ url_for('static', filename='images/layout/logo_header.png') }}"
+           alt="PY'Store Logo"
+           class="logo-header me-2">
+      <span class="brand-text m-0">PY'Store</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint == 'customer.dashboard' %}active{% endif %}" 
+             href="{{ url_for('customer.dashboard') }}">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint == 'customer.cart' %}active{% endif %}" 
+             href="{{ url_for('customer.cart') }}">Cart</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint == 'customer.orders' %}active{% endif %}" 
+             href="{{ url_for('customer.orders') }}">Orders</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint == 'customer.profile' %}active{% endif %}" 
+             href="{{ url_for('customer.profile') }}">Profile</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('auth.logout') }}">Logout</a>
+        </li>
+
+      </ul>
+    </div>
+
+  </div>
+</nav>

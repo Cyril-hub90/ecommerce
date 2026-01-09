@@ -1,0 +1,184 @@
+{% extends 'admin/base.html' %}
+{% block title %}Product Form{% endblock %}
+
+{% block content %}
+<div class="px-4 d-flex justify-content-center align-items-center"
+     style="min-height:calc(100vh - 120px);">
+
+    <div class="card"
+         style="
+            width:85%;
+            max-width:700px;
+            border-radius:10px;
+            border:1px solid #D3D7BF;
+            box-shadow:0 3px 6px rgba(0,0,0,0.08);
+         ">
+
+        <div style="
+            background: linear-gradient(to bottom, #C0C8AB, #8FAB95);
+            color:#fff;
+            font-weight:800;
+            font-size:1.1rem;
+            padding:0.45rem 0.65rem;
+            border-top-left-radius:10px;
+            border-top-right-radius:10px;
+        ">
+            {{ 'Edit Product' if product else 'Add Product' }}
+        </div>
+
+        <div class="card-body" style="font-size:0.72rem; padding:0.65rem;">
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <div class="d-flex flex-column align-items-center mb-2">
+
+                    <div style="
+                        width:120px;
+                        height:120px;
+                        border:1px dashed #B0B89C;
+                        border-radius:8px;
+                        display:flex;
+                        align-items:center;
+                        justify-content:center;
+                        background:#FAFAF7;
+                        overflow:hidden;
+                    ">
+                        <img id="imagePreview"
+                             data-original="{% if product and product.image %}{{ url_for('static', filename='images/products/' ~ product.image) }}{% else %}{{ url_for('static', filename='images/layout/unavailable.png') }}{% endif %}"
+                             src="{% if product and product.image %}{{ url_for('static', filename='images/products/' ~ product.image) }}{% else %}{{ url_for('static', filename='images/layout/unavailable.png') }}{% endif %}"
+                             style="max-width:100%; max-height:100%; object-fit:contain;">
+                    </div>
+
+                    <label class="mt-1 fw-semibold" style="font-size:0.78rem;">Product Image</label>
+
+                    <input type="file" name="image"
+                           class="form-control form-control-sm mt-1"
+                           style="width:40%;"
+                           accept="image/png,image/jpeg,image/jfif,image/gif,image/webp"
+                           onchange="previewImage(event)">
+
+                    {% if product and product.image %}
+                    <div class="form-check mt-1">
+                        <input class="form-check-input"
+                               type="checkbox"
+                               name="remove_image"
+                               id="removeImage"
+                               onchange="toggleRemoveImage(this)">
+                        <label class="form-check-label text-danger fw-semibold"
+                               for="removeImage" style="font-size:0.7rem;">
+                            Remove current image
+                        </label>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-1">
+                    <label class="form-label fw-semibold">Name</label>
+                    <input type="text" name="name"
+                           class="form-control form-control-sm"
+                           value="{{ product.name if product else '' }}"
+                           maxlength="100"
+                           required>
+                </div>
+
+                <div class="mb-1">
+                    <label class="form-label fw-semibold">Category</label>
+                    <select name="category_id" class="form-select form-select-sm" required>
+                        <option value="">Select category</option>
+                        {% for c in categories %}
+                        <option value="{{ c.id }}"
+                            {% if product and product.category_id == c.id %}selected{% endif %}>
+                            {{ c.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-1">
+                    <label class="form-label fw-semibold">Description</label>
+                    <textarea name="description" rows="3"
+                              class="form-control form-control-sm"
+                              maxlength="5000"
+                              required>{{ product.description if product else '' }}</textarea>
+                </div>
+
+                <div class="row g-2 mb-3">
+                    <div class="col-6">
+                        <label class="form-label fw-semibold">Price</label>
+                        <input type="number" name="price"
+                               class="form-control form-control-sm"
+                               value="{{ product.price if product else '' }}"
+                               min="0"
+                               step="0.01"
+                               required>
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label fw-semibold">Stock</label>
+                        <input type="number" name="stock"
+                               class="form-control form-control-sm"
+                               value="{{ product.stock if product else '' }}"
+                               min="0"
+                               required>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end mt-2 gap-2">
+
+                    <a href="{{ url_for('admin.products') }}"
+                       class="btn btn-sm"
+                       style="
+                          background:#fff;
+                          color:#6B7049;
+                          border:1px solid #6B7049;
+                          font-weight:600;
+                          font-size:0.7rem;
+                          padding:0.22rem 0.45rem;
+                       ">
+                        Cancel
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-sm"
+                            style="
+                                background: linear-gradient(to bottom, #C0C8AB, #8FAB95);
+                                color:#fff;
+                                font-weight:700;
+                                font-size:0.7rem;
+                                padding:0.22rem 0.45rem;
+                                box-shadow:0 2px 4px rgba(0,0,0,0.12);
+                            ">
+                        Save Product
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<script>
+function previewImage(event) {
+    const img = document.getElementById('imagePreview');
+    const removeChk = document.getElementById('removeImage');
+    if (removeChk) removeChk.checked = false;
+
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = e => img.src = e.target.result;
+    reader.readAsDataURL(file);
+}
+
+function toggleRemoveImage(checkbox) {
+    const img = document.getElementById('imagePreview');
+    if (checkbox.checked) {
+        img.src = "{{ url_for('static', filename='images/layout/unavailable.png') }}";
+    } else {
+        img.src = img.dataset.original;
+    }
+}
+</script>
+{% endblock %}

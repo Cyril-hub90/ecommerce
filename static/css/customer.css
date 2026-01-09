@@ -1,0 +1,974 @@
+/* =================== General Body & Navbar =================== */
+
+/* Body Background */
+body {
+    background-color: #F5F7ED;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* Navbar Styles */
+/* Navbar Gradient Background */
+.navbar-custom {
+    background: linear-gradient(to right, #C0C8AB, #8FAB95);
+    padding: 0.5rem 1rem;
+}
+
+/* Logo */
+.navbar-custom .navbar-brand img {
+    max-height: 35px;
+    max-width: 80px;
+    object-fit: contain;
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-custom .navbar-brand .brand-text {
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: #ffffff;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+    line-height: 1;
+}
+
+/* Navbar link styles - modern flat look */
+.navbar-custom .nav-link {
+    color: #ffffff !important;
+    font-weight: 600;
+    margin: 0 0.5rem; /* space between links */
+    position: relative;
+    padding-bottom: 0.25rem;
+    transition: color 0.2s, border-bottom 0.2s;
+}
+
+.navbar-custom .nav-link:hover {
+    color: #F5F5F5 !important;
+    border-bottom: 2px solid #ffffff;
+    text-decoration: none;
+}
+
+.navbar-custom .nav-link.active {
+    color: #f0f0f0 !important;
+    border-bottom: 2px solid #F5F5F5;
+}
+
+
+
+
+/* Headings on Login/Register Pages */
+.login-heading,
+.register-heading {
+    color: #6B7049;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+/* Login/Register Links */
+.register-link,
+.login-link {
+    color: #6B7049;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s, text-shadow 0.2s;
+}
+
+.register-link:hover,
+.login-link:hover {
+    color: #C0C8AB;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    text-decoration: none;
+}
+
+/* Login card layout adjustments */
+.login-form-section {
+    flex: 1; /* form takes slightly less space */
+}
+
+.login-logo-section {
+    flex: 1.5; /* logo section takes more space than form */
+}
+
+.login-logo-section img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Subtle vertical divider between form and logo */
+.divider {
+    width: 1px;
+    background-color: rgba(0, 0, 0, 0.05); /* subtle gray */
+}
+
+/* Optional: add background gradient to logo section for visual balance */
+.login-logo-section {
+    background: linear-gradient(to top, #C0C8AB, #8FAB95);
+}
+
+
+
+.alert-dismissible {
+    padding-right: 1rem; /* remove Bootstrap reserve space */
+}
+
+.alert-dismissible .btn-close {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0.65rem;
+    height: 0.65rem;
+    padding: 0.3rem;
+    background-size: 0.65rem 0.65rem;
+}
+
+
+
+
+
+
+/* Login/Register & Add to Cart Buttons */
+button.add-to-cart-btn,
+.btn-login,
+.btn-register {
+    border-radius: 8px;
+    background: linear-gradient(to bottom, #C0C8AB, #8FAB95);
+    color: #FFFFFF;
+    font-weight: 700;
+    padding: 0.4rem 0.8rem;
+    font-size: 1.1rem;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.12);
+    text-shadow: 0.1px 0.1px 0.2px #333;
+    border: none;
+    transition: all 0.2s ease-in-out;
+}
+
+button.add-to-cart-btn:hover,
+.btn-login:hover,
+.btn-register:hover {
+    background: linear-gradient(to bottom, #D0D8AB, #9FBF6E);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+}
+
+/* Logout Button */
+.btn-logout {
+    background: none;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    border-radius: 6px;
+    padding: 5px 10px;
+}
+
+.btn-logout:hover {
+    background: rgba(255,255,255,0.1);
+    color: #ffffff;
+}
+
+/* =================== Dashboard Product Cards =================== */
+.card {
+    border: 1px solid #e0e0e0;
+    border-radius: 0.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Dashboard Image Wrappers */
+.product-image-wrapper {
+    width: 100%;
+    height: 200px;
+    background-color: #f8f9fa;
+    border-radius: 0.5rem;
+    border: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Dashboard Search Button */
+button[type="submit"] {
+    border-radius: 8px;
+    background: linear-gradient(to bottom, #9AA17C, #6E7550);
+    color: #FFFFFF;
+    font-weight: 600;
+    padding: 0.5rem 0.8rem;
+    font-size: 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: all 0.2s ease-in-out;
+}
+
+button[type="submit"]:hover {
+    background: linear-gradient(to bottom, #D4D9B8, #B0B58A);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+/* =================== Product Detail Page =================== */
+.product-detail-page .product-row-container {
+    display: flex;
+    justify-content: center;
+    /* remove vertical centering */
+    /* align-items: center; */
+    /* min-height: 100vh; */
+    padding: 1rem;
+    margin-top: 6rem; /* adds space from top of page */
+}
+
+.product-detail-page .product-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 2rem;
+    max-width: 900px;
+    width: 100%;
+    padding: 1rem 1.5rem;
+    overflow: hidden;
+    flex-wrap: wrap;
+    min-height: 200px;
+}
+
+.product-detail-page .product-detail-image-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    overflow: hidden;
+    max-height: 400px;
+    width: 100%;
+}
+
+.product-detail-page .product-detail-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.product-detail-page .product-info-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    text-align: left;
+    max-width: 400px;
+    gap: 0.8rem;
+}
+
+.product-detail-page .quantity-group {
+    margin-top: 0.5rem;
+}
+
+.product-detail-page .product-action-buttons {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+    width: 100%;
+}
+
+/* Add to Cart Button */
+.product-detail-page .add-to-cart-btn {
+    flex: 2; /* longer than back button */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: linear-gradient(to bottom, #C0C8AB, #8FAB95);
+    color: #FFFFFF;
+    font-weight: 700;
+    padding: 0.5rem 1rem;
+    font-size: 1.1rem;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.12);
+    text-shadow: 0.1px 0.1px 0.2px #333;
+    border: none;
+    transition: all 0.2s ease-in-out;
+}
+
+.product-detail-page .add-to-cart-btn:hover {
+    background: linear-gradient(to bottom, #D0D8AB, #9FBF6E);
+    transform: translateY(-2px);
+}
+
+/* Back to Products Button */
+.product-detail-page .btn-back-products {
+    flex: 1; /* shorter than add-to-cart */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: linear-gradient(to bottom, #9AA17C, #6E7550);
+    color: #FFFFFF;
+    font-weight: 600;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.8rem;
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+}
+
+.product-detail-page .btn-back-products:hover {
+    background: linear-gradient(to bottom, #D4D9B8, #B0B58A);
+    transform: translateY(-1px);
+}
+
+/* Info Text Spacing */
+.product-detail-page .product-info-col h2 {
+    margin-bottom: 0.2rem;
+    font-size: 1.35rem;
+}
+
+.product-detail-page .product-info-col p {
+    margin-bottom: 0.2rem;
+    font-size: 0.95rem;
+}
+
+.product-detail-page .product-info-col h4 {
+    margin-bottom: 0.3rem;
+    font-size: 1.05rem;
+}
+
+/* =================== Orders Page - Container Style =================== */
+
+/* Main Orders Container */
+.orders-page {
+    max-width: 1100px;
+    margin: 2rem auto;
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    padding: 2rem 1.5rem;
+}
+
+/* Orders Page Title */
+.orders-title {
+    font-weight: 800;
+    color: #6B7049;
+    margin-bottom: 1.5rem;
+}
+
+/* =================== Status Filters / Tabs =================== */
+.orders-filters .btn-group {
+    background-color: #F8F9FA;
+    padding: 0.3rem;
+    border-radius: 8px;
+    display: flex;
+}
+
+.orders-filters .btn {
+    font-weight: 600;
+    padding: 0.45rem 0.9rem;
+    color: #6B7049;
+    border: 1px solid #D0D3D4;
+    border-radius: 8px;
+    margin-right: -1px;
+    transition: all 0.2s;
+    background-color: transparent;
+    position: relative;
+    z-index: 1;
+}
+
+.orders-filters .btn:last-child {
+    margin-right: 0;
+}
+
+.orders-filters .btn.btn-primary {
+    color: #FFFFFF;
+    background: linear-gradient(to bottom, #9AA17C, #6E7550);
+    border-color: #8B9367;
+    z-index: 2;
+}
+
+.orders-filters .btn.btn-primary:not(:last-child) {
+    border-right: 1px solid transparent;
+}
+
+.orders-filters .btn:hover {
+    color: #6B7049;
+    background-color: #E9ECEF;
+}
+
+.orders-filters .btn.btn-primary:hover {
+    background: linear-gradient(to bottom, #A3AA7C, #7D8555);
+    color: #FFFFFF;
+    border-color: #7D8555;
+}
+
+/* =================== Individual Order Cards =================== */
+.order-card {
+    border-radius: 12px;
+    border: 1px solid rgba(140, 150, 130, 0.3); /* softer, subtle border */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15), 0 2px 6px rgba(0,0,0,0.08); /* layered soft shadows */
+    margin-bottom: 1.5rem;
+    background-color: #F7FAF7; /* soft greenish-gray */
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.order-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18), 0 4px 10px rgba(0,0,0,0.10);
+}
+
+/* Order Received Button in Orders Page */
+.order-card .btn-success {
+    border: none; /* remove border */
+    margin-right: 0.5rem; /* add right margin */
+    margin-bottom: 0.5rem; /* add bottom margin */
+}
+
+
+/* Header of each order */
+.order-header {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.order-ref-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, #B0B89B, #7F9A84); /* slightly darkened */
+    color: #fff;
+    padding: 0.6rem 1rem;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    font-weight: 800;
+    font-size: 1.05rem;
+    box-shadow: inset 0 -2px 4px rgba(0,0,0,0.1); /* subtle inner shadow for depth */
+}
+
+
+/* =================== Status Badge =================== */
+.order-status {
+    font-size: 0.85rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 50px; /* pill shape */
+    font-weight: 600;
+    color: #fff;
+    display: inline-block;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    text-transform: none; /* normal case */
+}
+
+/* =================== Orders Page - Status Badge Colors =================== */
+.order-status.pending { background-color: #3498DB; }    /* blue */
+.order-status.approved { background-color: #9B59B6; }   /* purple */
+.order-status.shipped { background: linear-gradient(to right, #F1C40F, #F39C12); color: #fff; } /* gold */
+.order-status.out-for-delivery { background: linear-gradient(to right, #E67E22, #D35400); color: #fff; } /* orange */
+.order-status.delivered { background: linear-gradient(to right, #2ECC71, #27AE60); }  /* green */
+.order-status.declined { background-color: #E74C3C; }   /* red */
+
+
+
+/* Second line: Order Date + Delivery Address */
+.order-meta-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 0.8rem 1rem;
+    gap: 0.3rem;
+}
+
+.order-label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #2E4E2E;
+}
+
+.order-value {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: #3E5C3E;
+}
+
+/* =================== Table =================== */
+.order-table {
+    margin-bottom: 0;
+}
+
+.order-table thead {
+    background-color: #DFF0D8;
+}
+
+.order-table th {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #2E4E2E;
+    border-bottom: 1px solid #C5D0C5;
+    text-align: center;
+}
+
+.order-table td {
+    font-size: 0.85rem;
+    vertical-align: middle;
+    text-align: center;
+    color: #3E5C3E;
+}
+
+.order-img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #C5D0C5;
+}
+
+.order-total-row td {
+    background-color: #EAF2EA;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.order-decline {
+    background-color: #FDEDEC;
+    border-left: 4px solid #E74C3C;
+    padding: 0.5rem 1rem;
+    margin: 0.5rem 1.25rem;
+    font-size: 0.85rem;
+    color: #C0392B;
+}
+
+/* =================== Pagination =================== */
+.pagination .page-item.active .page-link {
+    color: #FFFFFF;
+    background: linear-gradient(to bottom, #9AA17C, #6E7550);
+    border-color: #8B9367;
+}
+
+.pagination .page-link {
+    color: #6B7049;
+    border: 1px solid #D0D3D4;
+}
+
+.pagination .page-link:hover {
+    color: #FFFFFF;
+    background: linear-gradient(to bottom, #A3AA7C, #7D8555);
+    border-color: #7D8555;
+}
+
+
+/* =================== Cart Buttons =================== */
+.btn-continue-shopping {
+    background: linear-gradient(to bottom, #9AA17C, #6E7550);
+    color: #FFFFFF;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 0.45rem 0.9rem;
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+    border: none;
+}
+
+.btn-continue-shopping:hover {
+    background: linear-gradient(to bottom, #A3AA7C, #7D8555);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.btn-checkout {
+    background: linear-gradient(to bottom, #C0C8AB, #8FAB95);
+    color: #FFFFFF;
+    font-weight: 700;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+    border: none;
+}
+
+.btn-checkout:hover {
+    background: linear-gradient(to bottom, #D0D8AB, #9FBF6E);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+/* =================== Checkout Page =================== */
+
+/* Checkout form container */
+.checkout-card {
+    background-color: #fff;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+/* Upload proof card */
+.upload-card {
+    background-color: #f8f9fa;
+    border-radius: 6px;
+    border: 1px solid #dee2e6;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* Place Order Button - same as cart checkout */
+.checkout-card .btn-checkout {
+    border-radius: 8px;
+    background: linear-gradient(to bottom, #C0C8AB, #8FAB95);
+    color: #FFFFFF;
+    font-weight: 700;
+    padding: 0.5rem 1rem;
+    font-size: 1.1rem;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.12);
+    text-shadow: 0.1px 0.1px 0.2px #333;
+    border: none;
+    transition: all 0.2s ease-in-out;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.checkout-card .btn-checkout:hover {
+    background: linear-gradient(to bottom, #D0D8AB, #9FBF6E);
+    transform: translateY(-2px);
+}
+
+/* Back to Cart Button - same as continue shopping */
+.btn-continue-shopping {
+    border-radius: 8px;
+    background: linear-gradient(to bottom, #9AA17C, #6E7550);
+    color: #FFFFFF;
+    font-weight: 600;
+    padding: 0.45rem 0.9rem;
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-continue-shopping:hover {
+    background: linear-gradient(to bottom, #A3AA7C, #7D8555);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+
+/* =================== Profile Page =================== */
+.profile-page {
+    max-width: 500px; 
+    margin: 2.5rem auto;
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    padding: 1.75rem 1.5rem 2rem;
+}
+
+/* Header row with toggle */
+.profile-page .profile-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem; /* increased spacing */
+}
+
+/* Profile title - same as orders heading */
+.profile-page .profile-header {
+    font-weight: 800;
+    color: #6B7049;
+    margin-bottom: 1.5rem;
+}
+
+/* =================== Toggle Switch =================== */
+.profile-page .edit-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #6B7049;
+}
+
+.profile-page .edit-toggle input {
+    display: none;
+}
+
+.profile-page .toggle-slider {
+    width: 44px;
+    height: 24px;
+    background: #D6DBC6;
+    border-radius: 50px;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.profile-page .toggle-slider::after {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background: #FFFFFF;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.profile-page .edit-toggle input:checked + .toggle-slider {
+    background: #9AA17C;
+}
+
+.profile-page .edit-toggle input:checked + .toggle-slider::after {
+    transform: translateX(20px);
+}
+
+/* Profile Image */
+.profile-page .profile-img {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #C0C8AB;
+    display: block;
+    margin: 0.75rem auto 1.5rem;
+}
+
+/* =================== Flash Messages =================== */
+.profile-page .profile-flash {
+    margin-bottom: 1rem;
+}
+
+.profile-page .profile-flash .alert {
+    border-radius: 8px;
+    font-size: 0.9rem;
+    padding: 0.5rem 0.75rem;
+}
+
+/* =================== Form Rows =================== */
+.profile-page .form-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.profile-page .form-row label {
+    flex: 0 0 32%;
+    font-weight: 600;
+    color: #5F6B4F;
+    font-size: 0.9rem;
+}
+
+.profile-page .form-row input {
+    flex: 1;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid #C5D0C5;
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: #FAFBF8;
+}
+
+/* Read-only input look */
+.profile-page .form-row input[readonly] {
+    background-color: #F3F5EF;
+    border-color: #E0E5D6;
+    color: #555;
+}
+
+/* Error text */
+.profile-page .form-row .text-danger {
+    font-size: 0.8rem;
+    margin-left: 30%;
+    margin-top: 0.2rem;
+}
+
+/* =================== Buttons =================== */
+.profile-page .profile-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+}
+
+
+/* Save button */
+.profile-page .btn-save {
+    width: 100%;
+    border-radius: 8px;
+    background: linear-gradient(to bottom, #9AA17C, #6E7550);
+    color: #FFFFFF;
+    font-weight: 700;
+    padding: 0.55rem 0;
+    font-size: 1.05rem;
+    border: none;           /* remove any border */
+    outline: none;          /* remove focus outline */
+    box-shadow: none;       /* remove shadow if present */
+}
+
+.profile-page .btn-save:hover {
+    transform: translateY(-1px);
+}
+
+/* optional subtle fade when toggling readonly fields */
+.profile-page input[readonly] {
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+
+/* =================== Responsive =================== */
+@media (max-width: 992px) {
+    /* Navbar links stack vertically on smaller desktops/tablets */
+    .navbar-custom .nav-link {
+        margin: 0.25rem 0;
+        padding: 0.5rem 0.75rem;
+    }
+
+    /* Product detail page wraps columns */
+    .product-detail-page .product-card {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .product-detail-page .product-detail-image-wrapper,
+    .product-detail-page .product-info-col {
+        max-width: 100%;
+    }
+
+    .product-action-buttons {
+        flex-direction: column;
+    }
+
+    .product-detail-page .add-to-cart-btn,
+    .product-detail-page .btn-back-products {
+        width: 100%;
+    }
+
+    /* Orders meta rows stack */
+    .order-meta-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    /* Status filter buttons wrap */
+    .orders-filters .btn-group {
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+
+    .orders-filters .btn {
+        flex: 1 1 auto;
+        text-align: center;
+    }
+
+    /* Dashboard cards stack */
+    .card.d-flex.flex-row {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Navbar links fully stacked on mobile */
+    .navbar-custom .nav-link {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 0.6rem 0;
+    }
+
+    /* Login/Register flex sections stack */
+    .login-form-section,
+    .login-logo-section {
+        flex: 1 1 100%;
+        text-align: center;
+    }
+
+    .divider {
+        display: none;
+    }
+
+    .login-logo-section img {
+        max-width: 80%;
+        margin: 0 auto;
+    }
+
+    /* Orders page */
+    .orders-page {
+        padding: 1rem;
+        margin: 1rem;
+    }
+
+    /* Product details */
+    .product-detail-page .product-card {
+        padding: 0.8rem;
+    }
+
+    /* Profile page adjustments */
+    .profile-page {
+        max-width: 100%;
+        margin: 1.5rem auto;
+        padding: 1rem;
+    }
+
+    .profile-page .form-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .profile-page .form-row label,
+    .profile-page .form-row input {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    /* Cart & Checkout buttons full width */
+    .btn-continue-shopping,
+    .btn-checkout {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Reduce paddings for very small screens */
+    .navbar-custom {
+        padding: 0.25rem 0.5rem;
+    }
+
+    .orders-page {
+        padding: 0.5rem;
+        margin: 0.5rem;
+    }
+
+    .product-detail-page .product-card {
+        gap: 0.5rem;
+        padding: 0.5rem;
+    }
+
+    .profile-page {
+        padding: 0.75rem 0.5rem 1rem;
+    }
+
+    .product-detail-page .product-info-col h2 {
+        font-size: 1.2rem;
+    }
+
+    .product-detail-page .product-info-col h4 {
+        font-size: 1rem;
+    }
+
+    .product-detail-page .product-info-col p {
+        font-size: 0.9rem;
+    }
+}

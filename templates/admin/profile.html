@@ -1,0 +1,79 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}Admin Profile{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }} alert-dismissible fade show mb-3">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <div class="card shadow border-0">
+            <div class="card-header text-white py-4" style="background: linear-gradient(to right, #C0C8AB, #8FAB95);">
+                <h4 class="mb-0"><i class="bi bi-person-circle"></i> Admin Profile</h4>
+            </div>
+            <div class="card-body p-4">
+                <p class="mb-2"><strong>Name:</strong> {{ user.name }}</p>
+                <p class="mb-2"><strong>Email:</strong> {{ user.email }}</p>
+                <p class="mb-3">
+                    <strong>Role:</strong> 
+                    <span class="badge" style="background-color:#32CD32; color:#FFFFFF;">{{ user.role }}</span>
+                </p>
+                <hr>
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('admin.change_password') }}" 
+                       class="btn btn-change-password" 
+                       style="border-radius: 8px;
+                              background: linear-gradient(to bottom, #C0C8AB, #8FAB95);
+                              color: #FFFFFF;
+                              font-weight: 700;
+                              padding: 0.4rem 0.8rem;
+                              font-size: 1.1rem;
+                              box-shadow: 0 3px 6px rgba(0,0,0,0.12);
+                              text-shadow: 0.1px 0.1px 0.2px #333;
+                              border: none;
+                              transition: all 0.2s ease-in-out;">
+                        <i class="bi bi-shield-lock"></i> Change Password
+                    </a>
+
+                    <a href="{{ url_for('admin.dashboard') }}" 
+                      class="btn btn-back-dashboard" 
+                      style="flex: 1; display: flex; align-items: center; justify-content: center;
+                              border-radius: 8px;
+                              background: linear-gradient(to bottom, #9AA17C, #6E7550);
+                              color: #FFFFFF;
+                              font-weight: 600;
+                              padding: 0.35rem 0.6rem;
+                              font-size: 1rem;
+                              text-decoration: none;
+                              transition: all 0.2s ease-in-out;">
+                        <i class="bi bi-reply me-2"></i>Back to Dashboard
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.btn-change-password:hover {
+    background: linear-gradient(to bottom, #D4D9B8, #B0B58A);
+    transform: translateY(-1px);
+}
+
+.btn-back-dashboard:hover {
+    background: linear-gradient(to bottom, #D4D9B8, #B0B58A);
+    transform: translateY(-1px);
+}
+</style>
+{% endblock %}

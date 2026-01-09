@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ product.name }} - Product Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/customer.css') }}">
+</head>
+<body>
+
+{% include 'header.html' %}
+<div class="product-detail-page">
+  <div class="product-row-container">
+    <div class="product-card">
+
+      <div class="product-detail-image-wrapper">
+        {% if product.image %}
+            <img src="{{ url_for('static', filename='images/products/' ~ product.image) }}" 
+                 class="product-detail-image shadow" 
+                 alt="{{ product.name }}">
+        {% else %}
+            <div class="d-flex align-items-center justify-content-center bg-light text-muted" style="width:100%; height:100%;">
+                <span>No Image Available</span>
+            </div>
+        {% endif %}
+      </div>
+
+      <div class="product-info-col">
+        <h2>{{ product.name }}</h2>
+        <p class="text-muted">Category: {{ product.category_name or 'Uncategorized' }}</p>
+        <h4 class="text-success">₱{{ product.price }}</h4>
+        <p>{{ product.description }}</p>
+        <p>Stock: {{ product.stock }}</p>
+
+        <div class="quantity-group">
+            <label for="quantity" class="form-label">Quantity</label>
+            <input type="number" class="form-control" id="quantity" name="quantity" value="1" min="1" max="{{ product.stock }}">
+        </div>
+
+        <div class="product-action-buttons">
+            <button type="button" class="btn add-to-cart-btn" data-product-id="{{ product.id }}">Add to Cart</button>
+            <a href="{{ url_for('customer.dashboard') }}" class="btn-back-products">Back to Products</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+    button.addEventListener('click', function(e) {
+        e.preventDefault();
+        const form = button.closest('.product-info-col');
+        const productId = button.dataset.productId;
+        const quantityInput = form.querySelector('input[name="quantity"]');
+        const quantity = quantityInput ? parseInt(quantityInput.value) : 1;
+
+        fetch('{{ url_for("customer.add_to_cart") }}', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ product_id: productId, quantity: quantity })
+        })
+        .then(response => response.json())
+        .then(data => {
+            alert(data.message);
+        })
+        .catch(error => console.error('Error:', error));
+    });
+});
+</script>
+
+</body>
+</html>

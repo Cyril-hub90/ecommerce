@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PY'Store - Orders</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/customer.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body>
+
+{% include 'header.html' %}
+
+<div class="container mt-4 orders-page">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                {% if category in ['success', 'orders'] %}
+                    <div class="alert alert-{{ 'success' if category=='success' else 'info' }} alert-dismissible fade show" role="alert" style="width:100%; margin-bottom:1.5rem;">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <h2 class="orders-title">My Orders</h2>
+
+    <div class="orders-filters mb-4">
+        {% set statuses = ['All', 'Pending', 'Approved', 'Shipped', 'Out for Delivery', 'Delivered', 'Declined'] %}
+        <div class="btn-group">
+            {% for status in statuses %}
+                <a href="{{ url_for('customer.orders', status=status, page=1) }}"
+                   class="btn {% if current_status == status %}btn-primary{% endif %}">
+                    {{ status }}
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+
+    {% if orders|length == 0 %}
+        <div class="text-center py-5" style="color: #6B7049;">
+            <i class="bi bi-box-seam" style="font-size: 2rem;"></i>
+            <p class="mt-3 mb-2">No orders found for <strong>{{ current_status }}</strong>.</p>
+            <p class="small text-muted">Check back later or explore our products to place a new order.</p>
+        </div>
+    {% else %}
+        {% for order in orders %}
+        <div class="card order-card">
+
+            <div class="order-ref-status">
+                <span>Order Ref: {{ order.display_number }}</span>
+                {% set status_class = order.status.lower().replace(' ', '-') %}
+                <span class="order-status {{ status_class }}">{{ order.status }}</span>
+            </div>
+
+            <div class="order-meta-row mb-2">
+                <div><span class="order-label">Delivery Address:</span> <span class="order-value">{{ order.address }}</span></div>
+                <div><span class="order-label"></span> <span class="order-value">{{ order.order_date_str }}</span></div>
+            </div>
+
+            {% if order.status == 'Declined' and order.decline_reason %}
+            <div class="order-decline">
+                <strong>Reason:</strong> {{ order.decline_reason }}
+            </div>
+            {% endif %}
+
+            <div class="table-responsive">
+                <table class="table order-table mb-0">
+                    <thead>
+                        <tr>
+                            <th style="width:60px;"></th>
+                            <th style="width:250px; text-align:left;">Product</th>
+                            <th style="width:60px; text-align:center;">Qty</th>
+                            <th style="width:120px; text-align:right;">Price</th>
+                            <th style="width:120px; text-align:right;">Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in order.order_items %}
+                        <tr>
+                            <td class="text-center">
+                                <img src="{{ url_for('static', filename=item.image) }}" class="order-img">
+                            </td>
+                            <td class="text-start">{{ item.name }}</td>
+                            <td class="text-center">{{ item.quantity }}</td>
+                            <td class="text-end">₱ {{ "{:,.2f}".format(item.price) }}</td>
+                            <td class="text-end">₱ {{ "{:,.2f}".format(item.quantity * item.price) }}</td>
+                        </tr>
+                        {% endfor %}
+                        <tr class="order-total-row">
+                            <td colspan="3"></td>
+                            <td class="text-end fw-bold">Total</td>
+                            <td class="text-end fw-bold">₱ {{ "{:,.2f}".format(order.total_amount) }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            {% if order.status == 'Out for Delivery' %}
+            <div class="mt-3 text-end">
+                <form method="POST" action="{{ url_for('customer.mark_order_received', order_id=order.id) }}">
+                    <button type="submit" class="btn btn-success btn-sm">Order Received</button>
+                </form>
+            </div>
+            {% endif %}
+        </div>
+
+        {% if not loop.last %}
+            <hr class="my-4" style="border-color: #D0D3D4;">
+        {% endif %}
+        {% endfor %}
+    {% endif %}
+
+    {% if total_pages > 1 %}
+    <nav>
+        <ul class="pagination justify-content-center mt-4">
+            {% for p in range(1, total_pages + 1) %}
+                <li class="page-item {% if p == page %}active{% endif %}">
+                    <a class="page-link" href="{{ url_for('customer.orders', page=p, status=current_status) }}">{{ p }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    </nav>
+    {% endif %}
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

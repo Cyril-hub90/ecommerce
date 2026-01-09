@@ -1,0 +1,120 @@
+{% extends 'admin/base.html' %}
+{% block title %}View Product{% endblock %}
+
+{% block content %}
+<div class="px-4 d-flex justify-content-center align-items-center"
+     style="min-height:calc(100vh - 100px);">
+
+    <div class="card"
+         style="
+            width:85%;
+            max-width:700px;
+            border-radius:10px;
+            border:1px solid #D3D7BF;
+            box-shadow:0 3px 6px rgba(0,0,0,0.08);
+         ">
+
+        <div style="
+            background: linear-gradient(to bottom, #C0C8AB, #8FAB95);
+            color:#fff;
+            font-weight:800;
+            font-size:1.1rem;
+            padding:0.35rem 0.65rem;
+            border-top-left-radius:10px;
+            border-top-right-radius:10px;
+        ">
+            Product Details
+        </div>
+
+        <div class="card-body" style="font-size:0.72rem; padding:0.5rem;">
+
+            <div class="d-flex flex-column align-items-center mb-2">
+                <div style="
+                    width:120px;
+                    height:120px;
+                    border:1px dashed #B0B89C;
+                    border-radius:8px;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    background:#FAFAF7;
+                    overflow:hidden;
+                ">
+                    <img src="{{ url_for('static', filename='images/products/' ~ product.image) if product.image else url_for('static', filename='images/layout/unavailable.png') }}"
+                         style="max-width:100%; max-height:100%; object-fit:contain;">
+                </div>
+                <div class="w-100 mt-1">
+                    <label class="form-label fw-bold" style="font-size:0.76rem; color:#2E3C17;">Image Filename</label>
+                    <p class="form-control form-control-sm mb-0" style="background:#E6EDE0; color:#333; text-align:center;">
+                        {{ product.image if product.image else 'N/A' }}
+                    </p>
+                </div>
+            </div>
+
+            <div class="row g-2 mb-1">
+                <div class="col-6">
+                    <label class="form-label fw-bold" style="font-size:0.76rem; color:#2E3C17;">Product ID</label>
+                    <p class="form-control form-control-sm mb-0" style="background:#E6EDE0; color:#333;">{{ product.id }}</p>
+                </div>
+                <div class="col-6">
+                    <label class="form-label fw-bold" style="font-size:0.76rem; color:#2E3C17;">Product Name</label>
+                    <p class="form-control form-control-sm mb-0" style="background:#E6EDE0; color:#333;">{{ product.name }}</p>
+                </div>
+            </div>
+
+            <div class="row g-2 mb-1">
+                <div class="col-6">
+                    <label class="form-label fw-bold" style="font-size:0.76rem; color:#2E3C17;">Category ID</label>
+                    <p class="form-control form-control-sm mb-0" style="background:#E6EDE0; color:#333;">{{ product.category_id }}</p>
+                </div>
+                <div class="col-6">
+                    <label class="form-label fw-bold" style="font-size:0.76rem; color:#2E3C17;">Category Name</label>
+                    <p class="form-control form-control-sm mb-0" style="background:#E6EDE0; color:#333;">{{ product.category_name }}</p>
+                </div>
+            </div>
+
+            <div class="mb-1">
+                <label class="form-label fw-bold" style="font-size:0.76rem; color:#2E3C17;">Description</label>
+                <p class="form-control form-control-sm mb-0" style="background:#E6EDE0; color:#333; min-height:50px; white-space:pre-wrap;">{{ product.description }}</p>
+            </div>
+
+            <div class="row g-2 mb-1">
+                <div class="col-6">
+                    <label class="form-label fw-bold" style="font-size:0.76rem; color:#2E3C17;">Price</label>
+                    <p class="form-control form-control-sm mb-0" style="background:#E6EDE0; color:#333;">₱{{ "{:,.2f}".format(product.price|float) }}</p>
+                </div>
+                <div class="col-6">
+                    <label class="form-label fw-bold" style="font-size:0.76rem; color:#2E3C17;">Stock</label>
+                    <p class="form-control form-control-sm mb-0" style="background:#E6EDE0; color:#333;">{{ product.stock }}</p>
+                </div>
+            </div>
+
+            <div class="row g-2 mb-1">
+                <div class="col-6">
+                    <label class="form-label fw-bold" style="font-size:0.76rem; color:#2E3C17;">Created At</label>
+                    <p class="form-control form-control-sm mb-0" style="background:#E6EDE0; color:#333;">{{ product.created_at }}</p>
+                </div>
+                <div class="col-6">
+                    <label class="form-label fw-bold" style="font-size:0.76rem; color:#2E3C17;">Updated At</label>
+                    <p class="form-control form-control-sm mb-0" style="background:#E6EDE0; color:#333;">{{ product.updated_at }}</p>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end mt-1">
+                <a href="{{ url_for('admin.products') }}"
+                   class="btn btn-sm"
+                   style="
+                        background:#fff;
+                        color:#6B7049;
+                        border:1px solid #6B7049;
+                        font-weight:600;
+                        font-size:0.7rem;
+                        padding:0.2rem 0.4rem;
+                   ">
+                    Back
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

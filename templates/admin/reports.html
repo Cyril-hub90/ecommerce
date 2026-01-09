@@ -1,0 +1,123 @@
+{% extends 'admin/base.html' %}
+{% block title %}Sales Reports | Admin{% endblock %}
+
+{% block content %}
+<div class="px-4 d-flex flex-column">
+
+    <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+        <h2 class="mb-0" style="color:#6B7049; font-weight:800; font-size:1.4rem;">Sales Reports</h2>
+        <a href="{{ url_for('admin.reports_pdf') }}" class="btn btn-danger btn-sm" style="font-size:0.75rem; padding:0.25rem 0.5rem;">
+            <i class="bi bi-file-earmark-pdf"></i> Download PDF
+        </a>
+    </div>
+
+    <div class="row g-2 mb-2"> 
+        <div class="col-md-4">
+            <div class="card summary-card text-center"
+                 style="border-radius:12px; background: linear-gradient(to bottom, #C0C8AB, #8FAB95); color:#FFFFFF; text-shadow:0.2px 0.2px 0.4px #333; box-shadow:0 4px 8px rgba(0,0,0,0.1);">
+                <div class="card-body py-2">
+                    <h5 style="font-size:0.9rem; font-weight:700;">Total Daily Sales</h5>
+                    <h3 style="margin:4px 0; font-size:1.2rem; font-weight:800;">
+                        ₱ {{ "{:,.2f}".format(daily_sales|float if daily_sales is not none else 0) }}
+                    </h3>
+                    <p class="mb-0" style="font-size:0.7rem; color:#F5F5F5; font-weight:600;">Today</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card summary-card text-center"
+                 style="border-radius:12px; background: linear-gradient(to bottom, #A3AA7C, #7D8555); color:#FFFFFF; text-shadow:0.2px 0.2px 0.4px #333; box-shadow:0 4px 8px rgba(0,0,0,0.1);">
+                <div class="card-body py-2">
+                    <h5 style="font-size:0.9rem; font-weight:700;">Total Weekly Sales</h5>
+                    <h3 style="margin:4px 0; font-size:1.2rem; font-weight:800;">
+                        ₱ {{ "{:,.2f}".format(weekly_sales|float if weekly_sales is not none else 0) }}
+                    </h3>
+                    <p class="mb-0" style="font-size:0.7rem; color:#F5F5F5; font-weight:600;">Last 7 Days</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card summary-card text-center"
+                 style="border-radius:12px; background: linear-gradient(to bottom, #9AA17C, #6E7550); color:#FFFFFF; text-shadow:0.2px 0.2px 0.4px #333; box-shadow:0 4px 8px rgba(0,0,0,0.1);">
+                <div class="card-body py-2">
+                    <h5 style="font-size:0.9rem; font-weight:700;">Total Monthly Sales</h5>
+                    <h3 style="margin:4px 0; font-size:1.2rem; font-weight:800;">
+                        ₱ {{ "{:,.2f}".format(monthly_sales|float if monthly_sales is not none else 0) }}
+                    </h3>
+                    <p class="mb-0" style="font-size:0.7rem; color:#F5F5F5; font-weight:600;">Current Month</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% macro render_orders_table(label, orders, page, total_pages) %}
+    <h5 class="mb-1 mt-2" style="color:#6B7049; font-weight:700;">{{ label }}</h5>
+    <div class="card mb-2"
+         style="border-radius:10px; border:1px solid #D3D7BF; box-shadow:0 3px 6px rgba(0,0,0,0.08); flex:1; display:flex; flex-direction:column;">
+        <div class="table-responsive" style="min-height:200px;">
+            <table class="table table-borderless mb-0" style="font-size:0.78rem;">
+                <thead>
+                    <tr>
+                        <th class="text-center" style="background: linear-gradient(to bottom, #C0C8AB, #8FAB95); color:#fff; font-weight:700; font-size:0.8rem; border-top-left-radius:10px; padding:0.4rem;">Order Ref.</th>
+                        <th class="text-center" style="background: linear-gradient(to bottom, #C0C8AB, #8FAB95); color:#fff; font-weight:700; font-size:0.8rem; padding:0.4rem;">Customer</th>
+                        <th class="text-center" style="background: linear-gradient(to bottom, #C0C8AB, #8FAB95); color:#fff; font-weight:700; font-size:0.8rem; padding:0.4rem;">Date</th>
+                        <th class="text-center" style="background: linear-gradient(to bottom, #C0C8AB, #8FAB95); color:#fff; font-weight:700; font-size:0.8rem; border-top-right-radius:10px; padding:0.4rem;">Total Amount</th>
+                    </tr>
+                </thead>
+                <tbody style="vertical-align:middle;">
+                    {% set total_revenue = 0 %}
+                    {% if orders %}
+                        {% for order in orders %}
+                        <tr style="border-bottom:1px solid #E0E0D1; height:36px;">
+                            <td class="text-center" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                                <strong style="font-size:0.7rem;">{{ order.ord_ref }}</strong>
+                            </td>
+                            <td class="text-center" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ order.customer_name }}</td>
+                            <td class="text-center" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ order.order_date }}</td>
+                            <td class="text-center" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                                <span class="fw-bold text-success">₱ {{ "{:,.2f}".format(order.total_amount) }}</span>
+                            </td>
+                        </tr>
+                        {% set total_revenue = total_revenue + order.total_amount %}
+                        {% endfor %}
+                    {% else %}
+                        <tr style="height:40px;">
+                            <td colspan="4" class="text-center text-muted">No orders yet</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if total_pages > 1 %}
+        <div class="d-flex justify-content-center mt-1 mb-1">
+            <ul class="pagination" style="gap:3px;">
+                <li class="page-item {% if page == 1 %}disabled{% endif %}">
+                    <a class="page-link" href="{% if page > 1 %}{{ url_for('admin.reports', **{label|lower ~ '_page': page-1}) }}{% else %}#{% endif %}" style="font-size:0.7rem; padding:0.2rem 0.4rem;">Prev</a>
+                </li>
+                {% for p_num in range(1, total_pages + 1) %}
+                <li class="page-item {% if p_num == page %}active{% endif %}">
+                    <a class="page-link" href="{{ url_for('admin.reports', **{label|lower ~ '_page': p_num}) }}" style="font-size:0.7rem; padding:0.2rem 0.4rem;">{{ p_num }}</a>
+                </li>
+                {% endfor %}
+                <li class="page-item {% if page == total_pages %}disabled{% endif %}">
+                    <a class="page-link" href="{% if page < total_pages %}{{ url_for('admin.reports', **{label|lower ~ '_page': page+1}) }}{% else %}#{% endif %}" style="font-size:0.7rem; padding:0.2rem 0.4rem;">Next</a>
+                </li>
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="d-flex justify-content-end mb-2" style="margin-right:2rem;">
+        <span class="fw-bold" style="font-size:0.85rem; color:#000;">Total Revenue: ₱ {{ "{:,.2f}".format(total_revenue) }}</span>
+    </div>
+    {% endmacro %}
+
+    {{ render_orders_table('Daily Sales', daily_orders, daily_page, daily_total_pages) }}
+    {{ render_orders_table('Weekly Sales', weekly_orders, weekly_page, weekly_total_pages) }}
+    {{ render_orders_table('Monthly Sales', monthly_orders, monthly_page, monthly_total_pages) }}
+
+</div>
+{% endblock %}
